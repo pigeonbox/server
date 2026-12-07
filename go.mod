@@ -6,8 +6,8 @@ toolchain go1.27.4
 
 require (
 	github.com/glebarez/sqlite v1.11.0
-	github.com/oekit/core v0.21.0
-	github.com/oekit/pkg v0.69.0
+	github.com/oekit/core v0.23.0
+	github.com/oekit/pkg v0.74.1
 	github.com/pigeonbox/core v0.56.0
 	go.uber.org/zap v1.28.0
 	gorm.io/driver/mysql v1.6.0
@@ -32,7 +32,7 @@ require (
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/fxamacker/cbor/v2 v2.9.4 // indirect
 	github.com/glebarez/go-sqlite v1.23.0 // indirect
-	github.com/go-sql-driver/mysql v1.10.2 // indirect
+	github.com/go-sql-driver/mysql v1.11.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
 	github.com/go-webauthn/webauthn v0.18.2 // indirect
 	github.com/go-webauthn/x v0.3.1 // indirect
@@ -60,10 +60,10 @@ require (
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect
 	github.com/oekit/authx v0.17.1 // indirect
-	github.com/oekit/concurrency v0.43.0 // indirect
-	github.com/oekit/gormx v0.16.1 // indirect
-	github.com/oekit/logx v0.14.0 // indirect
-	github.com/oekit/redisx v0.17.0 // indirect
+	github.com/oekit/concurrency v0.44.1 // indirect
+	github.com/oekit/gormx v0.17.0 // indirect
+	github.com/oekit/logx v0.15.0 // indirect
+	github.com/oekit/redisx v0.20.0 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
