@@ -8,8 +8,11 @@ MAIN_PATH=./cmd/server
 build:
 	go build -o bin/$(APP_NAME) $(MAIN_PATH)
 
+# run（server#160）：出厂 config.yaml 的 user.jwt_secret 为空（core fail-fast
+# 会拒绝黑名单占位值），本地开发注入一次性随机密钥——新克隆直接 make run 可起。
 run:
-	go run $(MAIN_PATH) --config ./configs/config.yaml
+	PB_JWT_SECRET=$$(openssl rand -hex 32 2>/dev/null || head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n') \
+		go run $(MAIN_PATH) --config ./configs/config.yaml
 
 test:
 	go test ./...

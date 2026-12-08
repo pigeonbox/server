@@ -283,7 +283,7 @@ jobs:
       # ── 回调 hub 列车编排器 ──
       # 镜像发布成功后唤醒 train-orchestrator advance 核对完成度。charts 对齐不再由
       # 本仓 dispatch(列车 v2 起编排器直提 Chart.yaml,双写会致 chart 版本双跳)。
-      # 回调只是唤醒信号,丢失由 hub 15 分钟 sweep 兜底——故失败仅告警不阻断。
+      # 回调只是唤醒信号,丢失由 hub 定时 sweep 兜底(约每 2~4 小时)——故失败仅告警不阻断。
       - name: 回调 hub 列车编排器
         env:
           CB_TOKEN: ${{ secrets.PB_BOT_TOKEN }}

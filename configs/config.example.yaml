@@ -109,7 +109,8 @@ user:
   user_storage_quota: 1073741824 # 1GB
   session_expiry_hours: 168      # 7 天
   max_sessions_per_user: 5
-  jwt_secret: "CHANGE_ME_TO_A_SECURE_RANDOM_STRING"  # ⚠️ 生产必须改！env: PB_JWT_SECRET / JWT_SECRET
+  # 必须通过 PB_JWT_SECRET 环境变量注入强随机密钥（≥32 字符）；留空以触发 core fail-fast 门禁（core#260）
+  jwt_secret: ""
 
 ui:
   # 管理后台入口在公开页脚是否展示（缺省展示；置 false 隐藏入口，/admin 路由始终可达，env: PB_UI_SHOW_ADMIN_ADDR）

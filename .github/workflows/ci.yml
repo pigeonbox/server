@@ -9,6 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
       # 显式 auto：覆盖 setup-go v7 强制的 GOTOOLCHAIN=local ⇒ 将来 go.mod 的
       # toolchain 地板再抬时，Go 能自动拉取而不是构建失败（2026-10-26 实测：
@@ -70,6 +71,7 @@ jobs:
   docs-consistency:
     name: 文档↔代码对账（环境变量绑定，hub 门禁）
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       # 顺序有讲究：hub 先检出，contracts/core/server 后嵌套检出——checkout 的
       # clean 步会清目标目录，嵌套检出放前面会被后到的 hub 检出冲掉。
@@ -91,6 +93,7 @@ jobs:
     # main 推送时验证完整镜像(前端现场 npm ci 构建)
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { path: server }
