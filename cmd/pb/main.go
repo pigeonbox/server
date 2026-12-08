@@ -121,13 +121,15 @@ func usage(w io.Writer) {
   put [flags] <file...>   上传文件（多文件合并为一个分享）
     -t <text>             分享文本（与文件互斥）
     -e <expire>           有效期: 30m/1h/7d/2w/3M/1y/forever（默认 1d）
-    -p <password>         取件密码
+    -p <password>         取件密码；-p - 从 PB_SHARE_PASSWORD 环境变量读取
+                          （推荐——argv 口令会进 ps 输出与 shell 历史）
     -c <code>             自定义取件码（登录用户）
   import [flags] <path>   服务器本地文件导入（免上传，NAS 场景）
     -e / -p / -c 同 put
   ls                      我的分享列表
   url [-p <password>] <code>   取分享链接与下载直链（直链含短时效令牌，随取随用勿缓存）
-                           -p 取件密码（经 X-Share-Password 头传，不入 URL）
+                           -p 取件密码（经 X-Share-Password 头传，不入 URL）；
+                           -p - 从 PB_SHARE_PASSWORD 环境变量读取
   rm <code>               删除分享
   doctor [--json] [--server <url>] [--api-key-file <路径>]
                          部署自检：DB/存储/Redis/版本/站点地址/首启状态
@@ -454,6 +456,17 @@ func parsePutFlags(args []string) (*putFlags, []string, error) {
 			}
 			f.password = v
 			i = ni
+			if f.password == "-" {
+				// server#160：`-p -` 从 PB_SHARE_PASSWORD 环境变量读取，
+				// 口令不进 argv（ps 与 shell 历史都看不到），与 p2p push / doctor 同口径。
+				env := strings.TrimSpace(os.Getenv("PB_SHARE_PASSWORD"))
+				if env == "" {
+					return nil, nil, errUsage("-p - 需要环境变量 PB_SHARE_PASSWORD 提供取件密码")
+				}
+				f.password = env
+			} else {
+				fmt.Fprintln(stderr, "提示：口令写在命令行参数里会被 ps 与 shell 历史看到；建议改用 -p - 配合 PB_SHARE_PASSWORD 环境变量")
+			}
 		case "-c":
 			v, ni, err := needValue("-c", i)
 			if err != nil {
@@ -713,8 +726,27 @@ func parseURLArgs(args []string) (password, code string, err error) {
 			}
 			i++
 			password = args[i]
+			if password == "-" {
+				// server#160：`-p -` 从 PB_SHARE_PASSWORD 环境变量读取（不进 argv）。
+				env := strings.TrimSpace(os.Getenv("PB_SHARE_PASSWORD"))
+				if env == "" {
+					return "", "", errUsage("-p - 需要环境变量 PB_SHARE_PASSWORD 提供取件密码")
+				}
+				password = env
+			} else {
+				fmt.Fprintln(stderr, "提示：口令写在命令行参数里会被 ps 与 shell 历史看到；建议改用 -p - 配合 PB_SHARE_PASSWORD 环境变量")
+			}
 		case strings.HasPrefix(args[i], "--password="):
 			password = strings.SplitN(args[i], "=", 2)[1]
+			if password == "-" {
+				env := strings.TrimSpace(os.Getenv("PB_SHARE_PASSWORD"))
+				if env == "" {
+					return "", "", errUsage("--password=- 需要环境变量 PB_SHARE_PASSWORD 提供取件密码")
+				}
+				password = env
+			} else if password != "" {
+				fmt.Fprintln(stderr, "提示：口令写在命令行参数里会被 ps 与 shell 历史看到；建议改用 -p - 配合 PB_SHARE_PASSWORD 环境变量")
+			}
 		default:
 			rest = append(rest, args[i])
 		}

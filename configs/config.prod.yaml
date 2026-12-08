@@ -88,7 +88,8 @@ user:
   user_storage_quota: 1073741824 # 1GB
   session_expiry_hours: 168     # 7天
   max_sessions_per_user: 5
-  jwt_secret: "CHANGE_THIS_TO_A_SECURE_RANDOM_STRING_IN_PRODUCTION"  # 生产环境必须修改
+  # 必须通过 PB_JWT_SECRET 环境变量注入强随机密钥（≥32 字符）；留空以触发 core fail-fast 门禁（core#260）
+  jwt_secret: ""
 
 # UI 配置
 ui:
