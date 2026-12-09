@@ -7,7 +7,7 @@ toolchain go1.27.4
 require (
 	github.com/glebarez/sqlite v1.11.0
 	github.com/oekit/core v0.23.0
-	github.com/oekit/pkg v0.75.0
+	github.com/oekit/pkg v0.76.0
 	github.com/pigeonbox/core v0.58.0
 	go.uber.org/zap v1.28.0
 	gorm.io/driver/mysql v1.6.0
@@ -62,7 +62,7 @@ require (
 	github.com/oagentkit/guardx v0.30.1 // indirect
 	github.com/oagentkit/runtime v0.14.1 // indirect
 	github.com/oekit/authx v0.17.1 // indirect
-	github.com/oekit/concurrency v0.44.1 // indirect
+	github.com/oekit/concurrency v0.45.0 // indirect
 	github.com/oekit/gormx v0.17.0 // indirect
 	github.com/oekit/logx v0.15.0 // indirect
 	github.com/oekit/redisx v0.20.0 // indirect
