@@ -7,7 +7,7 @@ toolchain go1.27.4
 require (
 	github.com/glebarez/sqlite v1.11.0
 	github.com/oekit/core v0.23.0
-	github.com/oekit/pkg v0.74.1
+	github.com/oekit/pkg v0.75.0
 	github.com/pigeonbox/core v0.58.0
 	go.uber.org/zap v1.28.0
 	gorm.io/driver/mysql v1.6.0
