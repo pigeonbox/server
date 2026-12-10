@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/glebarez/sqlite v1.11.0
-	github.com/oekit/core v0.23.0
+	github.com/oekit/core v0.23.1
 	github.com/oekit/pkg v0.76.0
 	github.com/pigeonbox/core v0.58.0
 	go.uber.org/zap v1.28.0
@@ -47,7 +47,7 @@ require (
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect
 	github.com/jlaffaye/ftp v0.2.4 // indirect
-	github.com/klauspost/compress v1.20.3 // indirect
+	github.com/klauspost/compress v1.20.4 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/klauspost/crc32 v1.3.0 // indirect
 	github.com/kr/fs v0.1.0 // indirect
@@ -61,11 +61,11 @@ require (
 	github.com/ncruces/go-strftime v1.1.0 // indirect
 	github.com/oagentkit/guardx v0.30.1 // indirect
 	github.com/oagentkit/runtime v0.14.1 // indirect
-	github.com/oekit/authx v0.17.1 // indirect
+	github.com/oekit/authx v0.17.2 // indirect
 	github.com/oekit/concurrency v0.45.0 // indirect
-	github.com/oekit/gormx v0.17.0 // indirect
-	github.com/oekit/logx v0.15.0 // indirect
-	github.com/oekit/redisx v0.20.0 // indirect
+	github.com/oekit/gormx v0.17.1 // indirect
+	github.com/oekit/logx v0.15.1 // indirect
+	github.com/oekit/redisx v0.20.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
@@ -100,7 +100,7 @@ require (
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/arch v0.32.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
