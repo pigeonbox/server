@@ -8,7 +8,7 @@ require (
 	github.com/glebarez/sqlite v1.11.0
 	github.com/oekit/core v0.23.1
 	github.com/oekit/pkg v0.76.0
-	github.com/pigeonbox/core v0.58.0
+	github.com/pigeonbox/core v0.59.0
 	go.uber.org/zap v1.28.0
 	gorm.io/driver/mysql v1.6.0
 	gorm.io/driver/postgres v1.6.3
@@ -59,7 +59,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.8.0 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect
-	github.com/oagentkit/guardx v0.30.1 // indirect
+	github.com/oagentkit/guardx v0.31.0 // indirect
 	github.com/oagentkit/runtime v0.14.1 // indirect
 	github.com/oekit/authx v0.17.2 // indirect
 	github.com/oekit/concurrency v0.45.0 // indirect
