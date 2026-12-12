@@ -44,7 +44,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
     -o /out/pb ./cmd/pb
 
 # Stage 2: Runtime
-FROM alpine:3.22
+FROM alpine:3.25
 WORKDIR /app
 RUN apk --no-cache add ca-certificates tzdata wget && \
     addgroup -g 1000 app && \
