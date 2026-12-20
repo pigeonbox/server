@@ -69,7 +69,7 @@ func main() {
 		os.Exit(2)
 	}
 
-	h, err := bootstrap.Bootstrap(*configPath)
+	h, err := bootstrap.BootstrapWithOptions(*configPath)
 	if err != nil {
 		// bootstrap 早期失败时 logger 可能尚未初始化,先落 stderr 保证错误可见
 		fmt.Fprintf(os.Stderr, "bootstrap failed: %v\n", err)

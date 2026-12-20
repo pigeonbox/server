@@ -4,7 +4,7 @@ package main
 //
 // 复现：
 //   - `pigeonbox bakup export --out x`：标准库 flag 遇到第一个非旗标参数即停止
-//     解析且不报错 ⇒ 整个位置参数被丢弃 ⇒ bootstrap.Bootstrap() **起整个服务**
+//     解析且不报错 ⇒ 整个位置参数被丢弃 ⇒ bootstrap.BootstrapWithOptions() **起整个服务**
 //     （期望的备份没做、可能还跑了迁移）；
 //   - `pigeonbox --help`：文件里从未设置 flag.Usage ⇒ 只打印 -config 一个旗标，
 //     backup/restore/db 三个离线子命令没有任何可发现入口。
