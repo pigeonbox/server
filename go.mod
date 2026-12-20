@@ -8,7 +8,7 @@ require (
 	github.com/glebarez/sqlite v1.11.0
 	github.com/oekit/core v0.23.1
 	github.com/oekit/pkg v0.84.0
-	github.com/pigeonbox/core v0.59.0
+	github.com/pigeonbox/core v0.60.0
 	go.uber.org/zap v1.28.0
 	gorm.io/driver/mysql v1.6.0
 	gorm.io/driver/postgres v1.6.3
